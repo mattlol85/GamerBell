@@ -152,6 +152,10 @@ Extends `application.properties` — adds `http://localhost:3000` to `cors.allow
 | `FIRMWARE_GITHUB_REPO` | `mattlol85/Esp32FitznetBell` | GitHub repo owner/name for OTA firmware |
 | `FIRMWARE_STORAGE_PATH` | `./firmware` | Directory to store downloaded firmware |
 | `FIRMWARE_FILENAME` | `firmware.bin` | Firmware binary filename |
+| `OTEL_JAVAAGENT_ENABLED` | `false` (set in the Dockerfile) | Turns on the OpenTelemetry agent baked into the Docker image |
+
+### Tracing (OpenTelemetry agent)
+The Docker image runs with the OpenTelemetry Java agent, off by default. When it's on, HTTP, gRPC and outbound GitHub calls become spans in Tempo, and log lines carry `trace_id` and `span_id`. For `/ws` only the handshake gets a span: button messages have none, so follow those by `correlationId`. The other `OTEL_*` settings belong to the deployment (Fitz-Net `docs/tracing.md`).
 
 ### CORS Allowed Origins (production)
 ```
@@ -206,7 +210,7 @@ chore/short-description
 2. **WebSocket message contract** — `ButtonEventDto` is the shared schema between GamerBell and `fitz-net-website/src/components/WebSocketButton.jsx`. If you add or rename fields, update both sides.
 3. **Firmware caching** — `FirmwareService` caches the latest GitHub version for 60 seconds (`VERSION_CACHE_DURATION_MS`). Cached `.bin` version is tracked in `cachedFirmwareVersion`; if null the service re-downloads on next request.
 4. **No database** — GamerBell is intentionally stateless (no persistence). Session state is in-memory (`CopyOnWriteArrayList`). Do not add a database dependency without explicit instruction.
-5. **Logging** — All classes use `@Slf4j` with MDC context (`sessionId`, `deviceId`, `clientIp`). Follow the existing structured log pattern (`key=value` pairs) so Loki can parse fields.
+5. **Logging** — All classes use `@Slf4j` with MDC context (`sessionId`, `deviceId`, `clientIp`). Follow the existing structured log pattern (`key=value` pairs) so Loki can parse fields. The JSON log only includes MDC keys listed in `logback-spring.xml`, so add new keys there too.
 6. **Javadoc** — All public methods and classes must have Javadoc comments (enforced by `.github/copilot-instructions.md`).
 7. **No wildcard imports** — use single explicit imports only.
 8. **No nested classes** — create a separate file for each class; name packages wisely.

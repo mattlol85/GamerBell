@@ -25,6 +25,9 @@
             <includeMdcKeyName>deviceVersion</includeMdcKeyName>
             <includeMdcKeyName>logSource</includeMdcKeyName>
             <includeMdcKeyName>userId</includeMdcKeyName>
+            <!-- Set by the OpenTelemetry agent when enabled; Grafana links trace_id to Tempo -->
+            <includeMdcKeyName>trace_id</includeMdcKeyName>
+            <includeMdcKeyName>span_id</includeMdcKeyName>
 
             <!-- Include caller info for debugging -->
             <includeCallerData>false</includeCallerData>
@@ -51,7 +54,7 @@
     <!-- Standard Console Appender for local development -->
     <appender name="CONSOLE_PLAIN" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] %cyan(%logger{36}) - [%X{correlationId:-}] %msg%n</pattern>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] %cyan(%logger{36}) - [%X{trace_id:-}] [%X{correlationId:-}] %msg%n</pattern>
         </encoder>
     </appender>
 

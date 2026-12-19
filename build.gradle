@@ -1,9 +1,9 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.1.2'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
-    id 'com.gorylenko.gradle-git-properties' version '4.0.1'
-    id 'com.google.protobuf' version '0.10.0'
+    id 'com.gorylenko.gradle-git-properties' version '4.0.2'
+    id 'com.google.protobuf' version '0.10.1'
 }
 
 group = 'org.fitznet'
@@ -52,7 +52,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-restclient'
     testImplementation 'io.projectreactor:reactor-test'
     testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
-    testImplementation 'org.wiremock:wiremock-standalone:3.13.2'
+    testImplementation 'org.wiremock:wiremock-standalone:3.13.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
